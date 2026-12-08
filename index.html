@@ -877,97 +877,43 @@
 </section>
 
 <!-- SHOP & DIRECT STRIPE CHECKOUT SECTION -->
-<section id="shop" class="shop-section">
-  <div class="container">
-    <div class="section-header">
-      <h2>Choose Your Bundle &amp; NZ Post Delivery</h2>
-      <p class="sans">Select your jar pack and delivery zone below. Your exact NZ Post shipping rate passes straight into Stripe Checkout so you never select shipping twice.</p>
-    </div>
-
-    <div class="shop-grid">
-      <!-- Step 1: Bundle Tier -->
-      <div class="card">
-        <h3 style="color: var(--gold-light); margin-bottom: 16px;">1. Select Jar Bundle</h3>
-
-        <div class="bundle-option active" data-qty="1" data-price="15" onclick="selectBundle(1, 15, this)">
-          <div>
-            <div class="bundle-title">Single Jar (30ml)</div>
-            <span class="bundle-sub sans">Everyday pocket &amp; bedside essential</span>
-          </div>
-          <div class="bundle-price sans">$15.00</div>
+    <section id="shop" style="padding: 56px 0;">
+      <div class="container">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto 36px;">
+          <span class="status-pill status-live sans">Small-Batch &amp; Fresh to Order</span>
+          <h2 style="margin-top: 10px;">Available Now in Our Apothecary</h2>
+          <p class="sans" style="color: var(--muted); margin-top: 10px;">
+            Select a product below to view full details, usage guides, and NZ Post Urban or Rural delivery options.
+          </p>
         </div>
 
-        <div class="bundle-option" data-qty="2" data-price="25" onclick="selectBundle(2, 25, this)">
-          <div>
-            <div class="bundle-title">Twin Pack — 2 Jars <span class="save-pill sans">Save $5</span></div>
-            <span class="bundle-sub sans">One for home, one for your bag ($12.50 / jar)</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; max-width: 920px; margin: 0 auto;">
+          <div class="range-card" style="padding: 26px;">
+            <div>
+              <img src="jar.jpg" alt="Aotearoa Organics Kawakawa Soothing Balm — 30ml amber glass jar" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px;" />
+              <span class="status-pill status-live sans">From $15.00 NZD</span>
+              <h3 style="margin-top: 10px;">Kawakawa Soothing Balm (30ml)</h3>
+              <p class="sans">
+                100% organic multipurpose skin salve made with wild-harvested Kawakawa leaf, organic coconut oil, and pure NZ beeswax. Available in 1, 2, or 4-jar bundles.
+              </p>
+            </div>
+            <a href="kawakawa-balm.html" class="btn-outline sans" style="text-align: center; padding: 12px 18px; font-size: 0.85rem; margin-top: 16px;">Select Bundle &amp; Buy &rarr;</a>
           </div>
-          <div class="bundle-price sans">$25.00</div>
-        </div>
 
-        <div class="bundle-option" data-qty="4" data-price="45" onclick="selectBundle(4, 45, this)">
-          <div>
-            <div class="bundle-title">Whānau Pack — 4 Jars <span class="save-pill sans">Save $15</span></div>
-            <span class="bundle-sub sans">Best value for the whole household ($11.25 / jar)</span>
+          <div class="range-card" style="padding: 26px;">
+            <div>
+              <img src="leaves.jpg" alt="Fresh-Picked Organic Kawakawa Leaves — Aotearoa Organics" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px;" />
+              <span class="status-pill status-live sans">From $25.00 NZD</span>
+              <h3 style="margin-top: 10px;">Fresh-Picked Organic Kawakawa Leaves</h3>
+              <p class="sans">
+                Hand-picked fresh to order in Kaitaia for herbal teas, infusions, and DIY balms. Available in 100g Tea Packs ($25) and 250g Balm Maker / Rongoā Packs ($45) via Tracked Courier.
+              </p>
+            </div>
+            <a href="kawakawa-leaves.html" class="btn-outline sans" style="text-align: center; padding: 12px 18px; font-size: 0.85rem; margin-top: 16px;">Select Pack &amp; Buy &rarr;</a>
           </div>
-          <div class="bundle-price sans">$45.00</div>
         </div>
       </div>
-
-      <!-- Step 2: NZ Post Shipping & Direct Stripe Checkout -->
-      <div class="card">
-        <h3 style="color: var(--gold-light); margin-bottom: 6px;">2. Select NZ Post Delivery</h3>
-        <p class="sans" style="font-size: 0.88rem; color: var(--text-muted);">Choose Urban or Rural address (includes XS NZ Post Tracked/Economy Bag):</p>
-
-        <div class="zone-toggle sans">
-          <button type="button" class="zone-btn active" id="btnUrban" onclick="selectZone('urban')">Urban Address</button>
-          <button type="button" class="zone-btn" id="btnRural" onclick="selectZone('rural')">Rural (RD) Address</button>
-        </div>
-
-        <div class="ship-option active" id="optEconomy" onclick="selectMethod('economy')">
-          <div>
-            <div style="font-weight: bold;">Economy (Inc. XS NZ Post Bag)</div>
-            <span class="sans" style="font-size: 0.82rem; color: var(--text-muted);" id="descEconomy">Standard NZ Post urban parcel delivery</span>
-          </div>
-          <div style="font-weight: bold; color: var(--gold-light);" class="sans" id="priceEconomy">$7.10</div>
-        </div>
-
-        <div class="ship-option" id="optCourier" onclick="selectMethod('courier')">
-          <div>
-            <div style="font-weight: bold;">Courier — Tracked (Inc. XS NZ Post Bag)</div>
-            <span class="sans" style="font-size: 0.82rem; color: var(--text-muted);" id="descCourier">Tracked NZ Post urban courier delivery</span>
-          </div>
-          <div style="font-weight: bold; color: var(--gold-light);" class="sans" id="priceCourier">$9.10</div>
-        </div>
-
-        <div class="summary-box sans">
-          <div class="summary-row">
-            <span id="summaryBundleLabel">Single Jar (30ml)</span>
-            <span id="summaryBundlePrice">$15.00 NZD</span>
-          </div>
-          <div class="summary-row">
-            <span id="summaryShipLabel">NZ Post Economy — Urban</span>
-            <span id="summaryShipPrice">$7.10 NZD</span>
-          </div>
-          <div class="summary-total">
-            <span>Total (NZD)</span>
-            <span id="summaryTotal">$22.10 NZD</span>
-          </div>
-        </div>
-
-        <div style="margin-top: 22px; text-align: center;">
-          <button type="button" class="btn-gold sans" style="width: 100%;" onclick="goToStripeCheckout()">
-            Proceed to Secure Stripe Checkout &rarr;
-          </button>
-        </div>
-
-        <div class="checkout-note sans" id="stripeSelectionBadge">
-          Selected Checkout Tier: <strong>1 Jar + Urban Economy ($22.10 NZD total)</strong> — locked in for Stripe so you won't be asked to pick shipping again.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
 <!-- INGREDIENTS & FAQ SECTION -->
 <section id="ingredients">
