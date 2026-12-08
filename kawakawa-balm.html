@@ -111,17 +111,15 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 16px;
-    }
+        }
     .summary-bar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
-      padding-top: 14px;
-      margin-top: 6px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
       margin-bottom: 14px;
     }
-    .summary-bar span { color: var(--muted); font-size: 0.88rem; }
+    .summary-bar > span { color: var(--muted); font-size: 0.88rem; }
     .summary-bar strong { color: var(--gold-light); font-size: 1.25rem; }
     .checkout-btn {
       display: block;
@@ -238,7 +236,7 @@
 
 <div class="summary-bar">
   <span id="order-desc">1 Jar + Urban Economy</span>
-  <strong id="order-total">$22.10 NZD</strong>
+  <strong>Total: <span id="order-total">$22.10 NZD</span></strong>
 </div>
 
 <a id="buy-now-btn" href="https://stripe.com" class="checkout-btn">Proceed to Secure Checkout &rarr;</a>
